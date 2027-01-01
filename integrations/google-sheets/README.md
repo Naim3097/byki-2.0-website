@@ -19,7 +19,8 @@ The browser never sees the script's address or the secret. Both live only in Ver
 
 Do this signed in to the Google account that should own the sign-ups.
 
-1. **Make the sheet.** Create a new Google Sheet, for example "BYKI iPhone testers".
+1. **Open the sheet.** Use the Google Sheet you made for this, or create one, for example "BYKI iPhone testers".
+   The sign-ups go to their own tab (step 3), so the sheet's other tabs stay as they are.
 2. **Add the script.** In the sheet, open **Extensions → Apps Script**. Delete the sample code, paste in the whole of
    `ios-testers.gs`, and press **Save**.
 3. **Run setup.** In the function menu at the top, choose **setup** and press **Run**. Google asks you to allow the
@@ -42,9 +43,11 @@ Do this signed in to the Google account that should own the sign-ups.
    - `IOS_TESTERS_SECRET`: the secret from step 3
 
    Tick **Production** (and **Preview** if you test on preview links). Do this in each Vercel project that serves the
-   site (the live site's project, and the stage project if you test there).
-6. **Redeploy.** In Vercel, open **Deployments**, then on the latest one choose **Redeploy**, so the new settings take
-   effect.
+   site: the live site's project (the one for www.bykiofficial.com) and, to test on byki-stage.vercel.app first, the
+   stage project. If your developer manages the live project, he can add them; give him the secret directly.
+6. **Redeploy.** A deployment uses the settings it was built with. If the site is deployed again after step 5 (for
+   example by the next push), that is enough. Otherwise open **Deployments** in Vercel and, on the latest one, choose
+   **Redeploy**.
 7. **Test it.** Open /iphone on the site and sign up with your own details. A row appears in the sheet within a few
    seconds. Send the same details again: the page says "You are already on the list" and no second row appears. You
    can delete your test row afterwards.
