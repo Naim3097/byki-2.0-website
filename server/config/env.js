@@ -26,11 +26,15 @@ export const SECRET_NAMES = [
   'LIVE_CHECK_CODE',
   'EARLY_ACCESS_CODE',
   'VERCEL_AUTOMATION_BYPASS_SECRET',
+  'IOS_TESTERS_SECRET',
 ];
 
 const MIN_SECRET_LENGTH = 32; // ORDER_TOKEN_SECRET, CALLBACK_SECRET, ADMIN_TOKEN: 32 random bytes or more (05 §11.5, §12)
 const MIN_CRON_SECRET_LENGTH = 16;
 const EARLY_ACCESS_CODE_RE = /^[A-Z0-9]{6,32}$/; // ruling C30, after normalizeAccessCode
+// An Apps Script web app's address (iPhone tester sign-ups): script.google.com/macros/s/<id>/exec, or on Google
+// Workspace /a/macros/<domain>/s/<id>/exec.
+const APPS_SCRIPT_WEB_APP = /^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/;
 
 /**
  * @param {Record<string, string|undefined>} [source] process.env, or a plain object in tests
@@ -156,6 +160,16 @@ export function readEnv(source = process.env) {
     liveCheckCode = null;
   }
 
+  // iPhone tester sign-ups (the owner, 1 January 2027, item 11; server/testers/ios.js): the Apps Script web app in the
+  // owner's Google Sheet and the secret its setup made. Either unset or invalid turns sign-ups off (503
+  // not_configured); it never touches the store.
+  const testersUrlRaw = get('IOS_TESTERS_URL');
+  let iosTestersUrl = null;
+  if (testersUrlRaw) {
+    if (APPS_SCRIPT_WEB_APP.test(testersUrlRaw)) iosTestersUrl = testersUrlRaw;
+    else problem('IOS_TESTERS_URL', 'invalid');
+  }
+
   // A fixed clock and a config override exist for local testing only (05 §12).
   let fakeNow = null;
   const fakeNowRaw = get('COMMERCE_FAKE_NOW');
@@ -229,6 +243,10 @@ export function readEnv(source = process.env) {
     },
     liveCheckCode,
     earlyAccessCode,
+    iosTesters: {
+      url: iosTestersUrl,
+      secret: secret('IOS_TESTERS_SECRET', MIN_SECRET_LENGTH),
+    },
     fakeNow,
     commerceConfigPath,
     problems,

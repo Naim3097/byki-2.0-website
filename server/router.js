@@ -29,6 +29,7 @@ import { runChecks } from './admin/checks.js';
 import { packingSlips } from './admin/slips.js';
 import { summary } from './admin/summary.js';
 import { requireCron, reconcile, daily } from './cron/jobs.js';
+import { checkSameSite, saveIosTester } from './testers/ios.js';
 
 const STORE_CACHE = 'public, max-age=0, s-maxage=15, stale-while-revalidate=15';
 const ORDER_BODY_MAX = 8 * 1024;
@@ -84,6 +85,15 @@ async function postEarlyAccess(ctx, request) {
   checkOrigin(request, ctx.env, { required: true });
   const body = await jsonBody(request, SMALL_BODY_MAX);
   const r = await unlockEarlyAccess(ctx, { body, ipKey: hashedIp(ctx.env, clientIp(request)) });
+  return json(r.status, r.body);
+}
+
+// iPhone tester sign-ups (the owner, 1 January 2027, item 11): from a page of this site, JSON, a small body; the
+// answer is 200 only once the owner's Google Sheet has the row (server/testers/ios.js).
+async function postIosTesters(ctx, request) {
+  checkSameSite(request, ctx.env);
+  const body = await jsonBody(request, SMALL_BODY_MAX);
+  const r = await saveIosTester(ctx, body, { ip: clientIp(request) });
   return json(r.status, r.body);
 }
 
@@ -205,6 +215,7 @@ export const ROUTES = [
   { name: '/api/store', pattern: /^\/api\/store$/, methods: { GET: getStoreRoute } },
   { name: '/api/orders', pattern: /^\/api\/orders$/, methods: { POST: postOrders } },
   { name: '/api/early-access', pattern: /^\/api\/early-access$/, methods: { POST: postEarlyAccess } },
+  { name: '/api/ios-testers', pattern: /^\/api\/ios-testers$/, methods: { POST: postIosTesters } },
   { name: '/api/orders/:publicId', pattern: /^\/api\/orders\/([^/]+)$/, methods: { GET: getOrder } },
   { name: '/api/orders/:publicId/retry', pattern: /^\/api\/orders\/([^/]+)\/retry$/, methods: { POST: postRetry } },
   { name: '/api/orders/:publicId/cancel', pattern: /^\/api\/orders\/([^/]+)\/cancel$/, methods: { POST: postCancel } },
