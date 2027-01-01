@@ -32,7 +32,7 @@ export default {
     heading: 'Before you buy',
     // The requirement block (ruling C37): the car and the phones, then the Android line and the iPhone line, each on
     // its own line; the iPhone line is hidden while app.ios is empty. The confirmation below refers to these lines.
-    text: 'BYKI works with petrol cars that have an OBD2 port, and with {fact:app.platforms}.',
+    text: 'BYKI works with petrol, diesel and hybrid cars that support OBD2, and with {fact:app.platforms}.',
     android: 'Android: {fact:app.android}.',
     iphone: 'iPhone: {fact:app.ios}.',
     link: 'Check your car',
@@ -91,7 +91,7 @@ export default {
     online: 'Check your details. You can change them until you press Pay.',
     transfer: 'Check your details. You can change them until you place the order.', // [new] the transfer form's button
   },
-  confirm: 'The phone that will run BYKI meets the phone requirements above, and the car runs on petrol and has an OBD2 port.', // C37
+  confirm: 'The phone that will run BYKI meets the phone requirements above, and the car is a petrol, diesel or hybrid car that supports OBD2.', // C37; the cars: the owner's compatibility file, 1 January 2027
   agree: {
     online: 'By paying, you agree to the [Terms of sale](/terms). Delivery, returns and the lifetime warranty are explained in [Shipping](/shipping), [Returns](/returns) and [Warranty](/warranty). We use your details only to deliver and support your order: read the [Privacy notice](/privacy).',
     transfer: 'By placing this order, you agree to the [Terms of sale](/terms). Delivery, returns and the lifetime warranty are explained in [Shipping](/shipping), [Returns](/returns) and [Warranty](/warranty). We use your details only to deliver and support your order: read the [Privacy notice](/privacy).',

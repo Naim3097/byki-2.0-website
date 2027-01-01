@@ -13,7 +13,7 @@
 export default {
   meta: {
     title: 'BYKI OBD | OBD2 car scanner and free app',
-    description: 'Plug BYKI OBD into your car’s OBD2 port. The free BYKI app reads engine fault codes and explains them in plain English or Malay. For petrol cars.',
+    description: 'Plug BYKI OBD into your petrol, diesel or hybrid car’s OBD2 port. The free BYKI app reads engine fault codes and explains them in plain English or Malay.',
     ogAlt: 'BYKI. Kereta anda ada suara. (Your car has a voice.) A green light arrow on black.',
     ogLine: 'Kereta anda ada suara.',
     ogLit: 'ada suara.',
@@ -84,32 +84,28 @@ export default {
     // The phone sentences follow C37's requirement block; the iPhone line ({fact:app.ios}) is never inside it.
     // R1+ (plan §4.1 §5, about 35 words): the rule only. The fuels that are not supported and the hybrid line are the
     // quick check's verdicts and /compatibility's; the phone requirements are the hero's line, #get's and /adapter's.
-    text: 'BYKI works with petrol cars that have an OBD2 port.',
+    text: 'BYKI works with petrol, diesel and hybrid cars that support OBD2.', // the owner's compatibility file, 1 January 2027
     guide: 'Read the full guide', // the old site's home.start.link, kept by 03 §5.2 (ruling 4)
     form: {
       make: 'Make',
       year: 'Year',
       fuel: 'Fuel',
       choose: 'Choose',
-      makes: ['Perodua', 'Proton', 'BMW', 'Honda', 'Hyundai', 'Kia', 'Lexus', 'Mazda', 'Mercedes-Benz', 'Mitsubishi', 'Nissan', 'Subaru', 'Suzuki', 'Toyota', 'Volkswagen'], // the owner's item 9 (1 January 2027): the same names as verdict.js FIRST_MAKES
+      makes: ['Perodua', 'Proton', 'Audi', 'BMW', 'BYD', 'Chery', 'Ford', 'GWM', 'Honda', 'Hyundai', 'Isuzu', 'Kia', 'Lexus', 'Mazda', 'Mercedes-Benz', 'MINI', 'Mitsubishi', 'Nissan', 'Peugeot', 'Subaru', 'Suzuki', 'Toyota', 'Volkswagen', 'Volvo'], // the owner's item 9 (1 January 2027): the same names as verdict.js FIRST_MAKES
       otherMake: 'Other make',
       unknownYear: 'I don’t know',
       fuels: {
         petrol: 'Petrol',
         diesel: 'Diesel',
-        hybrid: 'Petrol hybrid (not plug-in)',
-        phev: 'Plug-in hybrid',
-        ev: 'Electric',
+        hybrid: 'Hybrid, including plug-in',
+        ev: 'Fully electric',
       },
       // R3 (the owner, 1 January 2027, item 4): the form's "Nothing you choose here is saved or sent." note is gone.
     },
     verdict: {
       notSupported: 'Not supported',
-      notTested: 'Not tested yet',
-      diesel: 'BYKI is for petrol cars only.', // R1+ verdicts: shorter, the same answers (plan §4.1 word target)
-      phev: 'BYKI does not support plug-in hybrids.',
-      ev: 'Electric cars have no engine computer for BYKI to read.',
-      hybrid: 'We have not tested BYKI on petrol hybrids yet.',
+      ask: 'Check with us first', // the checker's word for a car to ask about (compatibility.js verdict.words.ask)
+      ev: 'Fully electric cars have no engine computer for BYKI to read.',
       unknown: 'Without the year, we cannot tell. The year is on your car’s ownership certificate (geran).',
       next: 'A workshop with the right scan tool can check this car.',
     },

@@ -55,7 +55,7 @@ const STORY = ['plug-in', 'scan', 'understand'];
 
 /** The quick check's years, newest first (03b §6.3), then "I don't know". */
 const YEARS = Array.from({ length: 2027 - 1995 + 1 }, (_, i) => String(2027 - i));
-const FUELS = ['petrol', 'diesel', 'hybrid', 'phev', 'ev'];
+const FUELS = ['petrol', 'diesel', 'hybrid', 'ev'];
 
 /** Hyphenated words in headings and plain lines never break at the hyphen ("kira-kira"). */
 function keepHyphens(text) {
@@ -71,14 +71,13 @@ function LitLine({ title, lit }) {
 }
 
 /**
- * 03b §6.3's verdict, where the fuel or an unknown year settles it: Not supported (diesel, plug-in hybrid,
- * electric) and Not tested yet (petrol hybrid; a petrol car without its year). Otherwise null: the full
- * checker answers.
+ * The verdict where the fuel or an unknown year settles it (the owner's compatibility file, 1 January 2027): Not
+ * supported (fully electric) and Check with us first (a car without its year). Otherwise null: the full checker
+ * answers, as src/pages/compatibility/verdict.js.
  */
 function verdictFor(fuel, year) {
-  if (fuel === 'diesel' || fuel === 'phev' || fuel === 'ev') return { text: fuel, word: 'notSupported', tone: 'none', next: true };
-  if (fuel === 'hybrid') return { text: 'hybrid', word: 'notTested', tone: 'warn' };
-  if (fuel === 'petrol' && year === 'unknown') return { text: 'unknown', word: 'notTested', tone: 'warn' };
+  if (fuel === 'ev') return { text: 'ev', word: 'notSupported', tone: 'none', next: true };
+  if (fuel && year === 'unknown') return { text: 'unknown', word: 'ask', tone: 'warn' };
   return null;
 }
 

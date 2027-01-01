@@ -11,7 +11,7 @@
 export default {
   meta: {
     title: 'BYKI OBD | Scanner kereta OBD2 dan app percuma', // [NR]
-    description: 'Pasang BYKI OBD pada port OBD2 kereta anda. App BYKI percuma membaca kod kerosakan enjin dan menerangkannya dalam bahasa mudah. Untuk kereta petrol.', // [NR]
+    description: 'Pasang BYKI OBD pada port OBD2 kereta petrol, diesel atau hibrid anda. App BYKI percuma membaca kod kerosakan enjin dan menerangkannya dalam bahasa mudah.', // [NR]
     ogAlt: 'BYKI. Kereta anda ada suara. Anak panah cahaya hijau di atas latar hitam.', // [NR]
     ogLine: 'Kereta anda ada suara.',
     ogLit: 'ada suara.',
@@ -74,33 +74,29 @@ export default {
   fit: {
     title: 'BYKI sesuai untuk kereta saya?', // [NR] R1+: the question without -kah (audit 13's voice guide)
     // The phone sentences follow C37's requirement block; the iPhone line ({fact:app.ios}) is never inside it.
-    text: 'BYKI berfungsi dengan kereta petrol yang ada port OBD2.', // R1+: the rule only, as the English
+    text: 'BYKI berfungsi dengan kereta petrol, diesel dan hibrid yang menyokong OBD2.', // [NR] the rule only, as the English
     guide: 'Baca panduan penuh', // the old site's home.start.link (772ca36 src/content/ms.js), kept by 03 §5.2
     form: {
       make: 'Jenama', // [NR]
       year: 'Tahun', // [NR]
       fuel: 'Bahan api', // [NR]
       choose: 'Pilih', // [NR] [new]
-      makes: ['Perodua', 'Proton', 'BMW', 'Honda', 'Hyundai', 'Kia', 'Lexus', 'Mazda', 'Mercedes-Benz', 'Mitsubishi', 'Nissan', 'Subaru', 'Suzuki', 'Toyota', 'Volkswagen'], // the owner's item 9 (1 January 2027): the same names as verdict.js FIRST_MAKES
+      makes: ['Perodua', 'Proton', 'Audi', 'BMW', 'BYD', 'Chery', 'Ford', 'GWM', 'Honda', 'Hyundai', 'Isuzu', 'Kia', 'Lexus', 'Mazda', 'Mercedes-Benz', 'MINI', 'Mitsubishi', 'Nissan', 'Peugeot', 'Subaru', 'Suzuki', 'Toyota', 'Volkswagen', 'Volvo'], // the owner's item 9 (1 January 2027): the same names as verdict.js FIRST_MAKES
       otherMake: 'Jenama lain', // [NR]
       unknownYear: 'Saya tidak tahu', // [NR]
       fuels: {
         petrol: 'Petrol', // [NR]
         diesel: 'Diesel', // [NR]
-        hybrid: 'Hibrid petrol (bukan plug-in)', // [NR]
-        phev: 'Hibrid plug-in', // [NR]
-        ev: 'Elektrik', // [NR]
+        hybrid: 'Hibrid, termasuk plug-in', // [NR]
+        ev: 'Elektrik sepenuhnya', // [NR]
       },
       // R3 (the owner, 1 January 2027, item 4): the form's note is gone, as the English.
     },
     verdict: {
       notSupported: 'Tidak disokong', // [NR]
-      notTested: 'Belum diuji', // [NR]
-      diesel: 'BYKI untuk kereta petrol sahaja.', // [NR] R1+: shorter, as the English
-      phev: 'BYKI tidak menyokong hibrid plug-in.', // [NR]
-      ev: 'Kereta elektrik tiada komputer enjin untuk dibaca BYKI.', // [NR] R1+
-      hybrid: 'Kami belum menguji BYKI pada hibrid petrol.', // [NR] R1+
-      unknown: 'Tanpa tahun, kami tidak pasti. Tahun kereta tertera pada geran kereta anda.', // [NR] R1+
+      ask: 'Semak dengan kami dahulu', // [NR] as compatibility.js verdict.words.ask
+      ev: 'Kereta elektrik sepenuhnya tiada komputer enjin untuk dibaca BYKI.', // [NR]
+      unknown: 'Tanpa tahun, kami tidak pasti. Tahun kereta tertera pada geran kereta anda.', // [NR]
       next: 'Bengkel dengan scanner yang sesuai boleh memeriksa kereta ini.', // [NR] R1+
     },
   },

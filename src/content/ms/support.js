@@ -45,7 +45,7 @@ export default {
       {
         id: 'works',
         q: 'BYKI sesuai untuk kereta saya?',
-        a: 'BYKI berfungsi dengan kereta petrol yang menyokong OBD2. Kereta diesel, hibrid plug-in dan kereta elektrik tidak disokong, dan kami belum menguji hibrid lain. Anda boleh menyemak kereta anda dalam tiga langkah.', // launch fixes §3
+        a: 'BYKI berfungsi dengan kereta petrol, diesel dan hibrid yang menyokong OBD2. Pada kereta hibrid, BYKI membaca enjin, bukan sistem bateri hibrid. Kereta elektrik sepenuhnya tidak disokong. Anda boleh menyemak kereta anda dalam tiga langkah.', // [NR] the owner's compatibility file, 1 January 2027
         link: 'Semak keserasian',
       },
       {
@@ -78,7 +78,7 @@ export default {
       {
         id: 'other-apps',
         q: 'Boleh guna BYKI OBD dengan app lain?',
-        a: 'BYKI OBD ialah {fact:adapter.commandSet}, jadi banyak app OBD2 boleh bersambung kepadanya. Kami hanya membantu untuk penggunaan bersama app BYKI.', // [NR] [C5]
+        a: 'BYKI OBD {fact:adapter.commandSet}, jadi banyak app OBD2 boleh bersambung kepadanya. Kami hanya membantu untuk penggunaan bersama app BYKI.', // [NR] [C5]
       },
       {
         id: 'car-warranty',

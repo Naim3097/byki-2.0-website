@@ -1,17 +1,18 @@
 // The checker's verdict (03b §6.3; 02 §12: "the verdict as one row, a dot and a word, with reasons; pins 4, 5
 // and 16 lit beside it"). Owner: the compatibility builder. The page's one stage section after the opening.
 // Its own chunk: data.js loads it with the checker data on first use (07 §14).
-// - Dots: Tested green (resolved), Expected to work neutral, Not tested yet amber, Not supported hollow; never red.
+// - Dots: Tested green (resolved), Expected to work neutral, Check with us first amber, Not supported hollow; never red.
 // - Every verdict but Not supported shows the port drawing with its pins lit (M2, once; the key screen).
 // - Tested and Expected carry the buy action for the store's state (03 §1.3; order.js). Until the store opens that
 //   action leads to the BYKI Community (ruling C29); in early access, to the code form on /adapter#order (ruling
-//   C30). It is never offered for Not supported, and Not tested yet offers only the demo. Every demo button shows only
+//   C30). It is never offered for Not supported, and Check with us first offers only the demo. Every demo button shows only
 //   while the owner's Demo switch is on (src/lib/demo.js). No small print and no caption under the drawing (R3, the
 //   owner's item 4, 1 January 2027): the verdict's own line says what was and was not tested.
 // - The words come first, for reading order; the drawing shows above them on phones and beside their top from
 //   1024 px (compatibility.css), never at the foot of the section, so the lit pins stay out of the view that
 //   holds the #port photo below (ruling C22).
-// - Every line is a words line; an empty fact or a missing value hides its line (03b §4.1 rule 2).
+// - Every line is a words line; an empty fact or a missing value hides its line (03b §4.1 rule 2). A hybrid's verdict
+//   adds the hybrid line (cars.hybrid: BYKI reads the engine, not the hybrid battery system).
 import { useEffect } from 'react';
 import { Connector } from '../../components/Connector.jsx';
 import { StateHeading } from '../../components/Rows.jsx';
@@ -22,7 +23,7 @@ import { navigate } from '../../router/index.jsx';
 import { demoOn } from '../../lib/demo.js';
 import { orderFor } from './order.js';
 
-const TONES = { tested: 'ok', expected: undefined, untested: 'warn', no: 'none' };
+const TONES = { tested: 'ok', expected: undefined, ask: 'warn', no: 'none' };
 
 const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 
@@ -85,8 +86,9 @@ export function Verdict({ verdict, answers, car, carLine, store, contact, words:
             {why ? <p className="verdict__why">{why}</p> : null}
 
             <div className="verdict__lines">
-              {verdict.kind === 'untested' && contact ? <p><HashLink to="help" className="link">{v.askFirst}</HashLink></p> : null}
+              {verdict.kind === 'ask' && contact ? <p><HashLink to="help" className="link">{v.askFirst}</HashLink></p> : null}
               {verdict.kind === 'no' ? <p>{v.noNext}</p> : null}
+              {answers.fuel === 'hybrid' && verdict.kind !== 'no' ? <Text as="p" text={v.hybrid} /> : null}
               <Text as="p" text={v.phone} />
               {open && verdict.kind !== 'no' ? <Text as="p" text={v.order.refund} /> : null}
             </div>
@@ -100,7 +102,7 @@ export function Verdict({ verdict, answers, car, carLine, store, contact, words:
                 </Actions>
               </div>
             ) : null}
-            {verdict.kind === 'untested' && demoOn() ? (
+            {verdict.kind === 'ask' && demoOn() ? (
               <div className="verdict__actions">
                 <Actions>
                   <ButtonLink to="/demo" variant="secondary">{s.actions.demo}</ButtonLink>

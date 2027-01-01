@@ -8,7 +8,7 @@
 // version only through {fact:app.ios} on its own row. R1 keeps the current terms (penyesuai, aplikasi; plan §5).
 export default {
   meta: {
-    title: 'BYKI OBD: scanner OBD2 Bluetooth untuk kereta petrol | BYKI', // [NR] says "for petrol cars", as the English (C8)
+    title: 'BYKI OBD: scanner OBD2 Bluetooth | BYKI', // [NR] as the English (C8)
     description: 'BYKI OBD dipasang pada port OBD2 kereta anda, mendapat kuasa daripada kereta dan bersambung ke app BYKI percuma melalui Bluetooth.', // [NR]
     ogAlt: 'BYKI. BYKI OBD: adapter OBD2 Bluetooth. Anak panah hitam disinari cahaya hijau.', // [NR]
     ogLine: 'BYKI OBD: adapter OBD2 Bluetooth', // [NR]
@@ -54,7 +54,7 @@ export default {
   fitting: {
     title: 'BYKI OBD sesuai untuk kereta saya?', // [NR]
     // R1+ word cuts, as the English.
-    text: 'BYKI berfungsi dengan kereta petrol yang ada port OBD2. Kereta diesel, hibrid plug-in dan kereta elektrik tidak disokong.', // [NR]
+    text: 'BYKI berfungsi dengan kereta petrol, diesel dan hibrid yang menyokong OBD2. Kereta elektrik sepenuhnya tidak disokong.', // [NR]
     port: 'Port ini terletak di bawah dashboard, di sebelah pemandu. BYKI OBD hanya muat satu arah dan mendapat kuasa daripada kereta.', // [NR] R1+
     portLink: 'Cara mencari port OBD2', // [NR]
     // The A4 picture (06 §3.3; generated/manifest.md §1). R3 (the owner's item 4, his own example): no caption.
@@ -108,7 +108,7 @@ export default {
     title: 'Soalan sebelum membeli', // [NR]
     car: {
       q: 'BYKI sesuai untuk kereta saya?', // [NR]
-      a: 'BYKI berfungsi dengan kereta petrol yang ada port OBD2. Kereta diesel, hibrid plug-in dan kereta elektrik tidak disokong, dan kami belum menguji hibrid petrol.', // [NR]
+      a: 'BYKI berfungsi dengan kereta petrol, diesel dan hibrid yang menyokong OBD2 dan ada port 16 pin standard. Pada kereta hibrid, BYKI membaca enjin, bukan sistem bateri hibrid. Kereta elektrik sepenuhnya tidak disokong.', // [NR]
     },
     phones: { q: 'Telefon apa yang boleh guna app BYKI?', a: 'App BYKI boleh digunakan pada {fact:app.platforms}. Di Android, app ini perlukan {fact:app.android}.' }, // [NR] [new] the answer: R1 wave 1 (C37); Malay editor, R1: as fitting.text
     // Answered from the facts (plan §4.2), as the English.

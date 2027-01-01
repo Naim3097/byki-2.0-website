@@ -11,34 +11,54 @@ export const FIRST_YEAR = 1995;
 export const LAST_YEAR = 2027;
 export const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => String(LAST_YEAR - i));
 
-export const FUELS = ['petrol', 'diesel', 'hybrid', 'phev', 'ev'];
+/**
+ * The owner's compatibility file (1 January 2027): petrol, diesel and hybrid cars that support OBD2 work (a hybrid:
+ * the engine only); fully electric cars do not. A plug-in hybrid is a hybrid here: it has an engine and supports
+ * OBD2. An old address with fuel=phev reads as hybrid (readAnswers).
+ */
+export const FUELS = ['petrol', 'diesel', 'hybrid', 'ev'];
 export const ORIGINS = ['new', 'recond', 'unsure'];
 
 /**
- * 03b §6.3: Perodua and Proton first, then the other makes, then "Other make". The owner, 1 January 2027 (item 9):
- * list the main makes of petrol cars sold in Malaysia too. The make does not change a verdict: BYKI reads the
- * standard OBD2 system (the app's protocol search, ATSP0, has no make of its own), so fuel and year decide it, and
- * only the owner's tested cars (src/data/tested-cars.js) ever name a make. Makes whose Malaysian range is diesel
- * or electric (Isuzu, Ford, BYD) stay under "Other make". Home's quick check lists the same names (home.js
- * fit.form.makes), and its value is the name in lower case, so each id here is its name in lower case.
+ * 03b §6.3: Perodua and Proton first, then the other makes in name order, then "Other make". The makes are the 24 of
+ * the BYKI app's car list (the owner's compatibility file, 1 January 2027, block 6). The make does not change a
+ * verdict: BYKI reads the standard OBD2 system, so fuel and year decide it, and only the owner's tested cars
+ * (src/data/tested-cars.js) ever name a make. Home's quick check lists the same names (home.js fit.form.makes), and
+ * its value is the name in lower case, so each id here is its name in lower case.
  */
 export const FIRST_MAKES = [
   { id: 'perodua', name: 'Perodua' },
   { id: 'proton', name: 'Proton' },
+  { id: 'audi', name: 'Audi' },
   { id: 'bmw', name: 'BMW' },
+  { id: 'byd', name: 'BYD' },
+  { id: 'chery', name: 'Chery' },
+  { id: 'ford', name: 'Ford' },
+  { id: 'gwm', name: 'GWM' },
   { id: 'honda', name: 'Honda' },
   { id: 'hyundai', name: 'Hyundai' },
+  { id: 'isuzu', name: 'Isuzu' },
   { id: 'kia', name: 'Kia' },
   { id: 'lexus', name: 'Lexus' },
   { id: 'mazda', name: 'Mazda' },
   { id: 'mercedes-benz', name: 'Mercedes-Benz' },
+  { id: 'mini', name: 'MINI' },
   { id: 'mitsubishi', name: 'Mitsubishi' },
   { id: 'nissan', name: 'Nissan' },
+  { id: 'peugeot', name: 'Peugeot' },
   { id: 'subaru', name: 'Subaru' },
   { id: 'suzuki', name: 'Suzuki' },
   { id: 'toyota', name: 'Toyota' },
   { id: 'volkswagen', name: 'Volkswagen' },
+  { id: 'volvo', name: 'Volvo' },
 ];
+
+/**
+ * The year from which many cars support OBD2 through the earlier protocols (KWP2000, ISO 9141-2, J1850), which BYKI
+ * also supports (the owner's file, block 2: "Car made between about 2000 and 2008"). Before it, a car may be older
+ * than OBD2. From data.expectedFrom (2008), cars are the most likely to support OBD2.
+ */
+export const EARLIER_FROM = 2000;
 
 export const EMPTY = { make: '', model: '', year: '', fuel: '', origin: '' };
 
@@ -51,7 +71,7 @@ export function readAnswers(search) {
   const make = get('make');
   const model = get('model');
   const year = get('year');
-  const fuel = get('fuel');
+  const fuel = get('fuel') === 'phev' ? 'hybrid' : get('fuel');
   const origin = get('origin');
   return {
     make: SLUG.test(make) ? make : '',
@@ -104,14 +124,17 @@ export function settle(a, data) {
   return { ...a, make, model };
 }
 
-/** What the form still needs: the fuel always; the year for a petrol car (the key screen's two errors). */
+/** True for the fuels BYKI supports: every one but fully electric. */
+export const supported = (fuel) => Boolean(fuel) && fuel !== 'ev';
+
+/** What the form still needs: the fuel always; the year for a car of a supported fuel (the key screen's two errors). */
 export function missing(a) {
-  return { fuel: !a.fuel, year: a.fuel === 'petrol' && !a.year };
+  return { fuel: !a.fuel, year: supported(a.fuel) && !a.year };
 }
 
-/** The tested-cars entry for this car, if any (03b §6.3 rule 2: make, model, year range and petrol). */
+/** The tested-cars entry for this car, if any (03b §6.3 rule 2: make, model, year range; any supported fuel). */
 export function testedMatch(a, data) {
-  if (a.fuel !== 'petrol' || !a.make || a.make === 'other' || !a.model || a.model === 'other' || !YEARS.includes(a.year)) return null;
+  if (!supported(a.fuel) || !a.make || a.make === 'other' || !a.model || a.model === 'other' || !YEARS.includes(a.year)) return null;
   const y = Number(a.year);
   return (data?.tested ?? []).find((t) => t && t.make === a.make && t.model === a.model
     && Number.isFinite(Number(t.from)) && Number.isFinite(Number(t.to)) && y >= Number(t.from) && y <= Number(t.to)
@@ -119,27 +142,31 @@ export function testedMatch(a, data) {
 }
 
 /**
- * 03b §6.3's verdict, the first match winning:
- * 1. Not supported: diesel, plug-in hybrid or electric;
- * 2. Tested: an entry in the tested cars matches (petrol only);
- * 3. Not tested yet: a petrol hybrid; a model the data marks; an unknown year; a year before the threshold
- *    (a recond import gets its own reason);
- * 4. Expected to work: petrol, the threshold year or later, nothing in the data against it.
- * Returns null while the answers cannot decide (no fuel, or a petrol car without its year), and when the
+ * The verdict (the owner's compatibility file, 1 January 2027: BYKI works with cars that support OBD2 and have the
+ * standard 16-pin port), the first match winning:
+ * 1. Not supported: a fully electric car;
+ * 2. Tested: an entry in the tested cars matches;
+ * 3. Check with us first ('ask'): a model the data marks; an unknown year; a year before data.expectedFrom: a recond
+ *    import (Japan required OBD2 from about 2008), a car from EARLIER_FROM on (the earlier protocols), or an older
+ *    one (it may be older than OBD2, or use only its maker's protocol);
+ * 4. Expected to work: data.expectedFrom or later, nothing in the data against it.
+ * Petrol, diesel and hybrid cars are decided the same way; the page adds the hybrid line (the engine only).
+ * Returns null while the answers cannot decide (no fuel, or a supported fuel without its year), and when the
  * data has no usable threshold.
- * kind: 'tested' | 'expected' | 'untested' | 'no'; reason picks the words; track is the analytics value.
+ * kind: 'tested' | 'expected' | 'ask' | 'no'; reason picks the words; track is the analytics value.
  */
 export function verdictFor(a, data) {
   if (!a?.fuel) return null;
-  if (a.fuel === 'diesel' || a.fuel === 'phev' || a.fuel === 'ev') return { kind: 'no', reason: a.fuel, track: 'not_supported' };
+  if (!supported(a.fuel)) return { kind: 'no', reason: 'ev', track: 'not_supported' };
   const entry = testedMatch(a, data);
   if (entry) return { kind: 'tested', reason: 'tested', track: 'tested', entry };
-  if (a.fuel === 'hybrid') return { kind: 'untested', reason: 'hybrid', track: 'not_tested' };
   if (!a.year) return null;
-  if (modelsFor(a.make, data).some((m) => m.id === a.model && m.notTested === true)) return { kind: 'untested', reason: 'model', track: 'not_tested' };
-  if (a.year === 'unknown') return { kind: 'untested', reason: 'unknown', track: 'not_tested' };
+  if (modelsFor(a.make, data).some((m) => m.id === a.model && m.notTested === true)) return { kind: 'ask', reason: 'model', track: 'ask_first' };
+  if (a.year === 'unknown') return { kind: 'ask', reason: 'unknown', track: 'ask_first' };
   const from = Number(data?.expectedFrom);
   if (!Number.isInteger(from)) return null;
-  if (Number(a.year) < from) return { kind: 'untested', reason: a.origin === 'recond' ? 'recond' : 'older', track: 'not_tested' };
-  return { kind: 'expected', reason: 'expected', track: 'expected' };
+  const year = Number(a.year);
+  if (year >= from) return { kind: 'expected', reason: 'expected', track: 'expected' };
+  if (a.origin === 'recond') return { kind: 'ask', reason: 'recond', track: 'ask_first' };
+  return { kind: 'ask', reason: year >= EARLIER_FROM ? 'older' : 'oldest', track: 'ask_first' };
 }

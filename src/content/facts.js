@@ -57,7 +57,7 @@ export const facts = {
   // 4.3 BYKI OBD, the adapter
   'adapter.name': { en: 'BYKI OBD', ms: 'BYKI OBD', source: 'Owner', status: C, checked: D, shown: 'Everywhere' },
   'adapter.type': { en: 'Bluetooth OBD2 adapter', ms: 'adapter OBD2 Bluetooth', source: 'en.js:364', status: C, checked: D, shown: 'Product H1, meta' }, // [NR] R3 Malay rewrite: the owner's word (13-malay-voice §3 line 11)
-  'adapter.cars': { en: 'For petrol cars with an OBD2 port', ms: 'Untuk kereta petrol yang ada port OBD2', source: 'Task facts', status: C, checked: D, shown: 'Product, buy module, checker' }, // [NR] R3: "ada", not "mempunyai"
+  'adapter.cars': { en: 'For petrol, diesel and hybrid cars that support OBD2', ms: 'Untuk kereta petrol, diesel dan hibrid yang menyokong OBD2', source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027: BYKI works with cars that support OBD2 and have the standard 16-pin port. Before: petrol cars only (task facts; the printed manual)", status: C, checked: D1, shown: 'Product, buy module, checker, partner pages' }, // [NR]
   'adapter.connector': { en: 'OBD2, 16-pin (SAE J1962)', ms: 'OBD2, 16 pin (SAE J1962)', source: 'en.js:395; the OBD2 standard', status: C, checked: D, shown: 'Spec table' },
   // Ruling C5: "No battery and no cable" stays out until confirmed; the old site's line is used.
   'adapter.power': {
@@ -85,8 +85,8 @@ export const facts = {
     source: 'Task facts', status: C, checked: D, shown: 'Troubleshooting only (Guide, Support). Never a setup step',
   },
   'adapter.lights': { en: 'Three lights: Power, OBD and Link', ms: 'Tiga lampu: Power, OBD dan Link', source: 'en.js:36, 372-376', status: P, checked: D, shown: 'Product "lights" section, Support. The retail unit is unconfirmed (Q7)' },
-  'adapter.commandSet': { en: '', ms: '', proposed: { en: 'ELM327 compatible', ms: 'Serasi ELM327' }, source: 'en.js:401; 06 C7. Ruling C5: stays out until the owner confirms (Q7)', status: P, checked: D, shown: 'Spec table and the Support answer about other apps only, once confirmed' },
-  'adapter.protocols': { en: '', ms: '', source: '06 C6; launch fixes §8', status: O, checked: D, shown: 'Spec table, once bench-tested (Q7, Q10)' },
+  'adapter.commandSet': { en: 'ELM327 compatible', ms: 'serasi dengan ELM327', source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027, block 9 (Connection: \"BYKI OBD, ELM327 compatible command set\"). Before: en.js:401; 06 C7, held back by ruling C5", status: C, checked: D1, shown: 'Spec table and the Support answer about other apps' }, // [NR] lower case: it sits inside the Support sentence
+  'adapter.protocols': { en: 'CAN (ISO 15765-4), KWP2000 (ISO 14230-4), ISO 9141-2, SAE J1850 PWM and VPW, selected automatically', ms: 'CAN (ISO 15765-4), KWP2000 (ISO 14230-4), ISO 9141-2, SAE J1850 PWM dan VPW, dipilih secara automatik', source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027, block 9: all five OBD2 protocols, found automatically when BYKI connects. Before: 06 C6; launch fixes §8", status: C, checked: D1, shown: 'Spec table' }, // [NR]
   'adapter.size': { en: '', ms: '', source: 'Q7 (moved from site.config.js)', status: O, checked: D, shown: 'Spec table (hidden while empty)' },
   'adapter.weight': { en: '', ms: '', source: 'Q7 (moved from site.config.js)', status: O, checked: D, shown: 'Spec table (hidden while empty)' },
   'adapter.temperature': { en: '', ms: '', source: 'Q7 (moved from site.config.js)', status: O, checked: D, shown: 'Spec table (hidden while empty)' },
@@ -176,7 +176,9 @@ export const facts = {
     source: 'en.js:302; ms.js:301', status: P, checked: D, shown: 'App, Languages section. Release coverage (Q8)',
   },
   'app.account': { en: '', ms: '', proposed: { en: 'No account needed', ms: 'Tiada akaun diperlukan' }, source: 'en.js:333. Ruling C5: "without signing in" stays out until the owner confirms (Q8)', status: P, checked: D, shown: 'App, About, once confirmed' },
-  'app.offline': { en: '', ms: '', proposed: { en: 'No internet needed to check your car', ms: 'Tiada internet diperlukan untuk menyemak kereta anda' }, source: 'en.js:334. Ruling C5: "without internet" stays out until the owner confirms (Q8)', status: P, checked: D, shown: 'App spec, once confirmed' },
+  'app.offline': { en: 'No internet needed to check your car', ms: 'Tiada internet diperlukan untuk menyemak kereta anda', source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027, block 7 (Internet: \"Not needed to check your car\"). Before: en.js:334, held back by ruling C5 (Q8)", status: C, checked: D1, shown: 'App spec, the compatibility phone table, and the Support answer with app.account once that is confirmed' }, // [NR]
+  // The Android versions that also ask for Location to find Bluetooth devices (Android 12 brought Nearby devices).
+  'app.locationAndroid': { en: 'Android 11 and older', ms: 'Android 11 dan ke bawah', source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027, block 7 (Permission)", status: C, checked: D1, shown: 'The compatibility phone table, the Permission row' }, // [NR]
   'app.storage': {
     en: 'Check results stay on your phone unless you send them',
     ms: 'Keputusan semakan kekal dalam telefon, melainkan anda menghantarnya', // [NR] R3: one "anda" per sentence
@@ -239,24 +241,25 @@ export const facts = {
   'features.never': { en: '', ms: '', source: 'Summary §4; D12. Drive Mode warnings, accounts, a health score, a notification bell, more than one car', status: N, checked: D, shown: 'Nowhere' },
 
   // 4.6 Your car: what BYKI covers
-  'cars.yes': { en: 'Petrol cars with an OBD2 port', ms: 'Kereta petrol yang ada port OBD2', source: 'Task facts', status: C, checked: D, shown: 'Checker, product' }, // [NR] R3
+  'cars.yes': { en: 'Petrol, diesel and hybrid cars that support OBD2', ms: 'Kereta petrol, diesel dan hibrid yang menyokong OBD2', source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027. Before: petrol cars only (task facts)", status: C, checked: D1, shown: 'Checker, product' }, // [NR]
   'cars.no': {
-    en: 'Diesel cars, plug-in hybrids and electric cars are not supported.',
-    ms: 'Kereta diesel, hibrid plug-in dan kereta elektrik tidak disokong.',
-    source: 'Task facts; launch fixes §1', status: C, checked: D, shown: 'Checker, product, Home',
+    en: 'Fully electric cars are not supported.',
+    ms: 'Kereta elektrik sepenuhnya tidak disokong.',
+    source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027, block 4. Before: diesel cars, plug-in hybrids and electric cars (task facts; launch fixes §1)", status: C, checked: D1, shown: 'Checker, product, Home, How it works',
   },
   'cars.hybrid': {
-    en: 'Petrol hybrids that charge their own battery have not been tested yet.',
-    ms: 'Hibrid petrol yang mengecas baterinya sendiri belum diuji.',
-    source: 'Task facts; launch fixes §1', status: C, checked: D, shown: 'Checker, product',
+    en: 'On a hybrid, BYKI reads the engine. It does not read the hybrid battery system.',
+    ms: 'Pada kereta hibrid, BYKI membaca enjin. BYKI tidak membaca sistem bateri hibrid.',
+    source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027, blocks 4 and 11 (plug-in hybrids included: they have an engine). Before: hybrids not tested yet (task facts)", status: C, checked: D1, shown: 'Checker (every hybrid verdict but Not supported), product',
   },
+  // The vehicle's electrical system BYKI needs (the answer about diesel cars, pickup trucks and vans).
+  'cars.system': { en: 'a 12 V electrical system', ms: 'sistem elektrik 12 V', source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027, block 11", status: C, checked: D1, shown: 'The compatibility answers' }, // [NR]
   'cars.other': { en: 'Motorcycles, lorries and buses are not supported.', ms: 'Motosikal, lori dan bas tidak disokong.', source: 'en.js:456-457', status: C, checked: D, shown: 'Checker' },
-  // The threshold year comes from test data (Q10). Until then the line is hidden (03b gives "[2010]").
-  // The checker's threshold year (03b §6.3 "[2010]", config that tests set; rulings C10 and C20; request
-  // compatibility-001). No page prints it: it only routes a petrol car to "Expected to work" or "Not tested yet".
-  // src/data/tested-cars.js keeps its own copy (expectedFrom; the checker's chunk must not load this module), so
-  // when the owner sets the year from the test records, both change together. Q10 replaces it with tested data.
-  'cars.expectedFrom': { en: '2010', ms: '2010', source: '03b §6.3; Q10; rulings C10, C20', status: P, checked: D, shown: 'Nowhere. The checker reads it from src/data/tested-cars.js' },
+  // The year from which cars are the most likely to support OBD2 (the owner's "about 2008"). The checker routes a car
+  // of a supported fuel from this year to "Expected to work", and an older one to "Check with us first".
+  // src/data/tested-cars.js keeps its own copy (expectedFrom; the checker's chunk must not load this module), so both
+  // change together (verdict.test.js checks they match).
+  'cars.expectedFrom': { en: '2008', ms: '2008', source: "The owner's compatibility file (BYKI_WEBSITE_COMPATIBILITY_AND_PROTOCOLS.md), 1 January 2027, blocks 1 and 2. Before: 2010, provisional (03b §6.3; rulings C10, C20)", status: C, checked: D1, shown: 'The compatibility page: the lead, the verdicts, the quick guide and the answers' },
   'cars.older': { en: '', ms: '', source: '15 §3.1; 06 C6. Threshold year from test data (Q10)', status: P, checked: D, shown: 'Checker, once the year is known' },
   'scope.reads': { en: 'Engine and emissions systems only', ms: 'Sistem enjin dan emisi sahaja', source: 'Task facts; en.js:342', status: C, checked: D, shown: 'Product, buy module, Home' },
   'scope.notRead': {

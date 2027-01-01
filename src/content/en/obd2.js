@@ -45,6 +45,8 @@ export default {
     pin: 'Pin {n}: {name}',
     after: 'Pins 4 and 5 are ground, and pin 16 is battery power. These three pins are connected in every OBD2 car. Pin 16 has power even when the ignition is off, which is how an adapter gets its power.',
     tableH: 'The five OBD2 protocols',
+    // The owner's compatibility file (1 January 2027), blocks 9 and 13: BYKI supports all five.
+    byki: 'BYKI supports all five protocols and finds your car’s protocol automatically when it connects. The questions BYKI asks are the same on all five, so BYKI works the same way whichever protocol your car uses.',
     cols: ['Protocol', 'Standard', 'Pins', 'Speed'],
     pins: { // the pins a protocol lights; 4, 5 and 16 are in after (the old page named only these)
       '2': 'SAE J1850 bus, positive',
@@ -55,11 +57,12 @@ export default {
       '15': 'L-line',
     },
     protocols: {
-      can: ['Used by most newer cars', '250 or 500 kbit/s'], // 03b §5 row 18: no year
-      kwp: ['Many Asian and European cars from the 2000s', 'Up to 10.4 kbit/s'],
-      iso: ['Asian and European cars from the late 1990s onwards', '10.4 kbit/s'],
-      pwm: ['Older Ford cars', '41.6 kbit/s'],
-      vpw: ['Older General Motors cars', '10.4 kbit/s'],
+      // The cars that use each protocol: the owner's compatibility file, 1 January 2027, block 9 (it gives the years).
+      can: ['Most cars made from about 2008', '250 or 500 kbit/s'],
+      kwp: ['Many cars made from about 2000 to 2010', 'Up to 10.4 kbit/s'],
+      iso: ['Many Asian and European cars made up to about 2005', '10.4 kbit/s'],
+      pwm: ['Ford group cars made up to about 2007', '41.6 kbit/s'],
+      vpw: ['GM and Chrysler cars made up to about 2007', '10.4 kbit/s'],
     },
   },
   codes: {
@@ -145,7 +148,7 @@ export default {
     cols: ['No.', 'Service', 'What it provides', 'In BYKI'],
     yes: 'Yes',
     no: 'No',
-    unknown: 'If the car reports it', // [new] R3 (CHECK-UI F2): service 09, the VIN, as /compatibility ("Depends on your car") and /privacy say
+    unknown: 'If the car reports it', // [new] R3 (CHECK-UI F2): a service whose use depends on the car; none since the owner's compatibility file (1 January 2027)
     rows: {
       '01': ['Live data', 'Current engine readings'],
       '02': ['Freeze frame', 'Readings saved when a fault was detected'],

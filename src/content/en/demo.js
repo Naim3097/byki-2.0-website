@@ -659,7 +659,7 @@ export default {
     closing: {
       line: 'Know before you go. You and your mechanic now see the same information.',
       heading: 'Will BYKI work with my car?',
-      text: 'BYKI reads the engine and emissions systems of petrol cars with an OBD2 port, using a phone that meets the requirements.',
+      text: 'BYKI reads the engine and emissions systems of petrol, diesel and hybrid cars that support OBD2, using a phone that meets the requirements.',
       disclosure: 'Everything in this demo was sample data, and the check was sped up.',
       primary: 'Check compatibility',
       buy: 'Buy BYKI OBD',

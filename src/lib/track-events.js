@@ -45,7 +45,9 @@ export const events = {
   demo_action: { action: demoActions, step: demoSteps, scenario: 'code', code: ['P0171', 'P0300'] },
   decoder_use: { kind: ['standard', 'maker', 'invalid'] },
   language_switch: { from: langs, to: langs, page: 'routeId' },
-  compatibility_check: { verdict: ['tested', 'expected', 'not_tested', 'not_supported'], make: 'name', fuel: 'code' },
+  // The checker's verdicts: ask_first replaced not_tested on 1 January 2027 ("Check with us first", the owner's
+  // compatibility file); not_tested stays allowed so older reports keep their value.
+  compatibility_check: { verdict: ['tested', 'expected', 'ask_first', 'not_tested', 'not_supported'], make: 'name', fuel: 'code' },
   select_content: { content_type: ['fault_code'], item_id: 'faultCode' },
   contact_click: { method: ['email', 'phone', 'whatsapp'], placement: placements },
   // Ruling C30 (request commerce-ui-001): the early access code was accepted. The language only, never the code.

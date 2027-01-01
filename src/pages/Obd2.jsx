@@ -104,6 +104,7 @@ export default function Obd2() {
               ))}
             </tbody>
           </table>
+          <p>{w.socket.byki}</p>
           <p className="doc__next">
             <Link className="link link--standalone" to="/compatibility">{s.actions.compatibility}</Link>
           </p>

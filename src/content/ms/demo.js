@@ -677,7 +677,7 @@ export default {
     closing: {
       line: 'Anda dan mekanik anda bermula dengan maklumat yang sama.',
       heading: 'Adakah BYKI berfungsi dengan kereta saya?',
-      text: 'BYKI membaca sistem enjin dan emisi kereta petrol yang mempunyai port OBD2, menggunakan telefon yang memenuhi keperluan.',
+      text: 'BYKI membaca sistem enjin dan emisi kereta petrol, diesel dan hibrid yang menyokong OBD2, menggunakan telefon yang memenuhi keperluan.',
       disclosure: 'Semua dalam demo ini ialah data contoh, dan semakan telah dipercepatkan.',
       primary: 'Semak keserasian',
       buy: 'Beli BYKI OBD',

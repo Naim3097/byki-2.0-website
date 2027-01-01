@@ -1,8 +1,10 @@
 // /compatibility and /ms/compatibility: "The checker" (03b §6.3; 03 §4.4; 02 §12.2; key screen
 // direction/final/compatibility.html). Owner: the compatibility builder.
 // Sections and ids (03 §1.4; ruling C7): the opening on the stage, #check (the checker; #engine is its fuel
-// question), #result (the verdict, on the stage, once there is one), #port, #reads, #phone, #year, and #help only
-// when a contact is set. The tested-cars list (03b §6.3 row 6) stays out while it is empty.
+// question), #result (the verdict, on the stage, once there is one), then the owner's compatibility file (1 January
+// 2027) in its order: #guide (what to expect), the three steps #port, #vehicles and #year, #makes (the app's car list), #phone, #reads,
+// #protocols, #limits (what BYKI does not support), #questions, and #help only when a contact is set. The
+// tested-cars list (03b §6.3 row 6) stays out while it is empty.
 // - Visual pass (31 December; DIRECTION rule T): the checker is on the stage with the opening and the verdict, so
 //   the tool reads as one dark space, a verdict appears in it without a change of surface, and the page changes
 //   surface once: #port starts in the stage's black and eases into paper (data-from="stage", the long ramp). The
@@ -33,14 +35,15 @@ import { Field, ErrorSummary } from '../components/Form.jsx';
 import { Actions, Button } from '../components/Button.jsx';
 import { Rows, Row } from '../components/Rows.jsx';
 import { Spec } from '../components/Spec.jsx';
+import { Questions } from '../components/Questions.jsx';
 import { Link, ExternalLink } from '../components/Link.jsx';
-import { fill } from '../components/Text.jsx';
+import { Text, fill } from '../components/Text.jsx';
 import sedan from '../assets/img/shared/sedan.js';
 import portPhoto from '../assets/img/compatibility/port-under-dash-rhd.js';
 import { Choices } from './compatibility/Choices.jsx';
 import { loadChecker, loadedChecker, loadStore, storeGuess } from './compatibility/data.js';
 import {
-  EMPTY, FUELS, ORIGINS, YEARS, anyAnswer, answersQuery, makesFrom, missing, modelsFor, readAnswers, settle, verdictFor,
+  EMPTY, FUELS, ORIGINS, YEARS, anyAnswer, answersQuery, makesFrom, missing, modelsFor, readAnswers, settle, supported, verdictFor,
 } from './compatibility/verdict.js';
 
 /** 06 §3.7: the sedan fills the stage on phones and the right 70% of it from 1024 px. */
@@ -50,7 +53,7 @@ const PORT_SIZES = '(min-width: 90rem) 548px, (min-width: 64rem) 38vw, (min-widt
 
 const same = (a, b) => ['make', 'model', 'year', 'fuel', 'origin'].every((k) => (a?.[k] ?? '') === (b?.[k] ?? ''));
 
-/** True when the answers can be decided: a fuel, and the year of a petrol car. */
+/** True when the answers can be decided: a fuel, and the year of a car of a supported fuel. */
 const decided = (a) => anyAnswer(a) && !missing(a).fuel && !missing(a).year;
 
 /** True when the browser already decided where the page sits: a fragment in the address, a reload, or a scroll. */
@@ -68,6 +71,22 @@ function carName(a, data, order) {
   const parts = { year: YEARS.includes(a.year) ? a.year : '', make, model };
   return String(order || 'year make model').split(' ').map((k) => parts[k]).filter(Boolean).join(' ');
 }
+
+/**
+ * A reference section on paper: its heading and its body. A step ("Step 1.") goes before the title, in the heading
+ * and in a quieter tone: the owner's file labels the three steps, and a page head has nothing above its title
+ * (decision 2), so the label sits in the line.
+ */
+function Ref({ id, title, step, children, ...rest }) {
+  return (
+    <Chapter surface="paper" id={id} labelledBy={id + '-h'} {...rest}>
+      <Ledger a={<h2 className="t-head sec__h" id={id + '-h'}>{step ? <><span className="sec__step">{step}.</span> </> : null}{title}</h2>} b={children} />
+    </Chapter>
+  );
+}
+
+/** Hairline rows from a list of lines. */
+const lines = (items, by) => <Rows labelledBy={by}>{items.map((t) => <Row key={t} title={t} />)}</Rows>;
 
 export default function Compatibility() {
   const w = useWords('compatibility');
@@ -181,7 +200,7 @@ export default function Compatibility() {
         const fuel = key === 'fuel' ? value : form.fuel;
         const next = {
           fuel: e.fuel && !(key === 'fuel' && value),
-          year: e.year && fuel === 'petrol' && !(key === 'year' && value),
+          year: e.year && supported(fuel) && !(key === 'year' && value),
         };
         return next.fuel || next.year ? next : null;
       });
@@ -313,72 +332,54 @@ export default function Compatibility() {
         />
       ) : null}
 
-      {/* 3. Find the OBD2 port: the physical check, with the generated photo. */}
-      <Chapter surface="paper" id="port" data-from="stage" labelledBy="port-h">
-        <Ledger
-          a={<h2 className="t-head sec__h" id="port-h">{w.port.title}</h2>}
-          b={(
-            <>
-              <p className="t-lead">{w.port.lead}</p>
-              <p className="sec__lead u-t2">{w.port.text}</p>
-              <div className="port-photo">
-                <Picture image={portPhoto} alt={w.port.alt} sizes={PORT_SIZES} imgClassName="port-photo__img" />
-              </div>
-            </>
-          )}
-        />
-      </Chapter>
+      {/* The reference, in the owner's order: the quick guide, the three steps, the app's makes, the phone, what
+          BYKI reads, the protocols, what it does not support and the questions. */}
+      <Ref id="guide" title={w.guide.title} data-from="stage"><Spec rows={w.guide.rows} /></Ref>
+      <Ref id="port" title={w.port.title} step={w.port.step}>
+        <p className="t-lead">{w.port.lead}</p>
+        <p className="sec__lead u-t2">{w.port.text}</p>
+        <div className="port-photo">
+          <Picture image={portPhoto} alt={w.port.alt} sizes={PORT_SIZES} imgClassName="port-photo__img" />
+        </div>
+      </Ref>
+      <Ref id="vehicles" title={w.vehicles.title} step={w.vehicles.step}><Spec rows={w.vehicles.rows} /></Ref>
+      <Ref id="year" title={w.year.title} step={w.year.step}>
+        <p className="t-lead">{w.year.lead}</p>
+        <table className="ledger">
+          <thead>
+            <tr><th scope="col">{w.year.market}</th><th scope="col">{w.year.since}</th></tr>
+          </thead>
+          <tbody>
+            {w.year.rows.map((r) => <tr key={r.market}><th scope="row">{r.market}</th><td>{r.since}</td></tr>)}
+          </tbody>
+        </table>
+        <p className="sec__lead u-t2">{w.year.text}</p>
+      </Ref>
+      <Ref id="makes" title={w.makes.title}>
+        <p className="t-lead">{w.makes.text}</p>
+        <ul className="makes">{makesFrom(null).map((m) => <li className="makes__item" key={m.id}>{m.name}</li>)}</ul>
+        <p className="sec__note">{w.makes.note}</p>
+      </Ref>
+      <Ref id="phone" title={w.phone.title}><Spec rows={w.phone.rows} /></Ref>
+      <Ref id="reads" title={w.reads.title}>
+        <h3 className="reads__label" id="reads-all">{w.reads.allLabel}</h3>
+        {lines(w.reads.all, 'reads-all')}
+        <h3 className="reads__label" id="reads-some">{w.reads.someLabel}</h3>
+        {lines(w.reads.some, 'reads-some')}
+        <p className="sec__note">{w.reads.note}</p>
+      </Ref>
+      <Ref id="protocols" title={w.protocols.title}>
+        <p className="t-lead">{w.protocols.lead}</p>
+        <Spec rows={w.protocols.rows} />
+        <Text as="p" className="sec__note" text={w.protocols.more} />
+      </Ref>
+      <Ref id="limits" title={w.limits.title}>{lines(w.limits.items, 'limits-h')}</Ref>
+      {/* Native details (02 §9.13); an answer whose fact is empty hides its question. */}
+      <Ref id="questions" title={w.faq.title}>
+        <Questions items={w.faq.items.filter((it) => it.a).map((it) => ({ id: it.id, q: it.q, a: <Text as="p" text={it.a} /> }))} />
+      </Ref>
 
-      {/* 4. What BYKI can read from your car (the scope). */}
-      <Chapter surface="paper" id="reads" labelledBy="reads-h">
-        <Ledger
-          a={<h2 className="t-head sec__h" id="reads-h">{w.reads.title}</h2>}
-          b={(
-            <>
-              <h3 className="reads__label" id="reads-all">{w.reads.allLabel}</h3>
-              <Rows labelledBy="reads-all">
-                {w.reads.all.map((t) => <Row key={t} title={t} />)}
-              </Rows>
-              <h3 className="reads__label" id="reads-some">{w.reads.someLabel}</h3>
-              <Rows labelledBy="reads-some">
-                {w.reads.some.map((t) => <Row key={t} title={t} />)}
-              </Rows>
-              <p className="sec__note">{w.reads.note}</p>
-            </>
-          )}
-        />
-      </Chapter>
-
-      {/* 5. Phone requirements: the other half of compatibility. */}
-      <Chapter surface="paper" id="phone" labelledBy="phone-h">
-        <Ledger
-          a={<h2 className="t-head sec__h" id="phone-h">{w.phone.title}</h2>}
-          b={<Spec rows={w.phone.rows.map((r, i) => ({ ...r, id: i }))} />}
-        />
-      </Chapter>
-
-      {/* 7. OBD2 by year: the reference table. */}
-      <Chapter surface="paper" id="year" labelledBy="year-h">
-        <Ledger
-          a={<h2 className="t-head sec__h" id="year-h">{w.year.title}</h2>}
-          b={(
-            <>
-              <p className="t-lead">{w.year.lead}</p>
-              <table className="ledger">
-                <thead>
-                  <tr><th scope="col">{w.year.market}</th><th scope="col">{w.year.since}</th></tr>
-                </thead>
-                <tbody>
-                  {w.year.rows.map((r) => <tr key={r.market}><th scope="row">{r.market}</th><td>{r.since}</td></tr>)}
-                </tbody>
-              </table>
-              <p className="sec__lead u-t2">{w.year.text}</p>
-            </>
-          )}
-        />
-      </Chapter>
-
-      {/* 8. Not sure? Only when a way to ask us is set (03b §6.3 row 8). */}
+      {/* 12. Not sure? Only when a way to ask us is set (03b §6.3 row 8). */}
       {contact ? (
         <Chapter surface="paper" id="help" labelledBy="help-h">
           <Ledger

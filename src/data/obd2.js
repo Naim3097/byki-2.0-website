@@ -16,13 +16,12 @@ export const protocols = [
 
 /**
  * The ten OBD2 services, and whether the BYKI app uses each: true (Yes), false (No), null (nothing stated).
- * Two wait on Q8, the release app (03 §5.2; brief gate 8):
- *   02 Freeze frame: false, "No", until Q8 confirms it (03b §6.8); then true.
- *   09 Vehicle information: null, nothing claimed either way, until Q8 confirms the VIN (03 §5.2, line 496).
+ * The owner's compatibility file (1 January 2027, block 9, "What BYKI asks your car") lists 01, 02, 03, 04, 07 and
+ * 0A, so 02 Freeze frame is Yes and 09 Vehicle information (the VIN, dropped from "What BYKI can read") is No.
  */
 export const services = [
-  ['01', true], ['02', false], ['03', true], ['04', true], ['05', false],
-  ['06', false], ['07', true], ['08', false], ['09', null], ['0A', true],
+  ['01', true], ['02', true], ['03', true], ['04', true], ['05', false],
+  ['06', false], ['07', true], ['08', false], ['09', false], ['0A', true],
 ];
 
 /** The live readings drivers use most: the standard number (PID) and the unit. */

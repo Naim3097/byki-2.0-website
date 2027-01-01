@@ -28,7 +28,7 @@ export default {
   before: {
     heading: 'Sebelum membeli', // [NR]
     // The requirement block (ruling C37): see the English file. The iPhone line hides while app.ios is empty.
-    text: 'BYKI berfungsi dengan kereta petrol yang mempunyai port OBD2, dan boleh digunakan pada {fact:app.platforms}.', // [NR] [new] C37
+    text: 'BYKI berfungsi dengan kereta petrol, diesel dan hibrid yang menyokong OBD2, dan boleh digunakan pada {fact:app.platforms}.', // [NR] C37
     android: 'Android: {fact:app.android}.', // [NR] C37
     iphone: 'iPhone: {fact:app.ios}.', // [NR] C37
     link: 'Semak kereta anda', // [NR]
@@ -86,7 +86,7 @@ export default {
     online: 'Semak butiran anda. Anda boleh mengubahnya sehingga anda menekan Bayar.', // [NR]
     transfer: 'Semak butiran anda. Anda boleh mengubahnya sehingga anda membuat pesanan.', // [NR] [new]
   },
-  confirm: 'Telefon yang akan menjalankan BYKI memenuhi keperluan telefon di atas, dan kereta itu menggunakan petrol dan mempunyai port OBD2.', // [NR] [new] C37
+  confirm: 'Telefon yang akan menjalankan BYKI memenuhi keperluan telefon di atas, dan kereta itu ialah kereta petrol, diesel atau hibrid yang menyokong OBD2.', // [NR] C37
   agree: {
     online: 'Dengan membayar, anda bersetuju dengan [Terma jualan](/terms). Penghantaran, pemulangan dan waranti seumur hidup diterangkan dalam [Penghantaran](/shipping), [Pemulangan](/returns) dan [Waranti](/warranty). Kami menggunakan butiran anda hanya untuk menghantar dan menyokong pesanan anda: baca [Dasar privasi](/privacy).', // [NR]
     transfer: 'Dengan membuat pesanan ini, anda bersetuju dengan [Terma jualan](/terms). Penghantaran, pemulangan dan waranti seumur hidup diterangkan dalam [Penghantaran](/shipping), [Pemulangan](/returns) dan [Waranti](/warranty). Kami menggunakan butiran anda hanya untuk menghantar dan menyokong pesanan anda: baca [Dasar privasi](/privacy).', // [NR]

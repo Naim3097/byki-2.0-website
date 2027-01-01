@@ -44,6 +44,7 @@ export default {
     pin: 'Pin {n}: {name}',
     after: 'Pin 4 dan 5 ialah ground, dan pin 16 ialah kuasa bateri. Tiga pin ini disambungkan pada setiap kereta OBD2. Pin 16 ada kuasa walaupun ignition dimatikan, dan dari situlah adapter mendapat kuasanya.', // [NR] "setiap kereta OBD2" (03b §2.5)
     tableH: 'Lima protokol OBD2',
+    byki: 'BYKI menyokong kelima-lima protokol dan mengenal pasti protokol kereta anda secara automatik semasa bersambung. Soalan yang BYKI tanya sama pada kelima-lima protokol, jadi BYKI berfungsi dengan cara yang sama walau apa pun protokol kereta anda.', // [NR]
     cols: ['Protokol', 'Standard', 'Pin', 'Kelajuan'],
     pins: { // the pins a protocol lights; 4, 5 and 16 are in after (the old page named only these)
       '2': 'Bas SAE J1850, positif',
@@ -54,11 +55,11 @@ export default {
       '15': 'L-line',
     },
     protocols: {
-      can: ['Digunakan kebanyakan kereta yang lebih baharu', '250 atau 500 kbit/s'], // [NR] 03b §5 row 18: no year
-      kwp: ['Banyak kereta Asia dan Eropah dari tahun 2000-an', 'Sehingga 10.4 kbit/s'],
-      iso: ['Kereta Asia dan Eropah dari akhir 1990-an dan seterusnya', '10.4 kbit/s'],
-      pwm: ['Kereta Ford yang lebih lama', '41.6 kbit/s'],
-      vpw: ['Kereta General Motors yang lebih lama', '10.4 kbit/s'],
+      can: ['Kebanyakan kereta buatan sekitar tahun 2008 ke atas', '250 atau 500 kbit/s'], // [NR]
+      kwp: ['Banyak kereta buatan sekitar tahun 2000 hingga 2010', 'Sehingga 10.4 kbit/s'], // [NR]
+      iso: ['Banyak kereta Asia dan Eropah buatan sehingga sekitar tahun 2005', '10.4 kbit/s'], // [NR]
+      pwm: ['Kereta kumpulan Ford buatan sehingga sekitar tahun 2007', '41.6 kbit/s'], // [NR]
+      vpw: ['Kereta GM dan Chrysler buatan sehingga sekitar tahun 2007', '10.4 kbit/s'], // [NR]
     },
   },
   codes: {

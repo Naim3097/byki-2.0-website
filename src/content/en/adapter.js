@@ -7,14 +7,14 @@
 // (ogLine, ogLit). [new] marks a line no document gives word for word (ruling C21).
 // Ruling C5 keeps out: "We test the BYKI app with BYKI OBD." (the Tested row), "Handled by us in Malaysia.",
 // "no subscription and no in-app purchases" (app.price instead), "No battery and no cable" (adapter.power instead)
-// and "ELM327 compatible" (adapter.commandSet stays empty).
+// adapter.commandSet ("ELM327 compatible") and adapter.protocols come from the owner's compatibility file (1 January 2027).
 // Ruling C37 (iOS is ready, R1 wave 1): phones are named only through {fact:app.platforms} and {fact:app.android},
 // and the iPhone version only through {fact:app.ios}, on its own row (hidden while empty). A change of store state
 // (the two-store rule, plan §2.8) is a change of facts, never of this file. The hero's iPhone limit and the
 // Android-only row of #reads are gone; "Is there an iPhone app?" is answered by {fact:app.iphone}.
 export default {
   meta: {
-    title: 'BYKI OBD: Bluetooth OBD2 adapter for petrol cars | BYKI',
+    title: 'BYKI OBD: Bluetooth OBD2 adapter | BYKI',
     // No "Lights" sentence while the page has no #lights (Q7); the same as the Malay (a C8 amendment).
     description: 'BYKI OBD plugs into your car’s OBD2 port, takes power from the car and connects to the free BYKI app by Bluetooth.',
     ogAlt: 'BYKI. BYKI OBD: Bluetooth OBD2 adapter. A black arrow lit in green.',
@@ -68,7 +68,7 @@ export default {
   // caption is plan §4.2's.
   fitting: {
     title: 'Will BYKI OBD work with my car?',
-    text: 'BYKI works with petrol cars that have an OBD2 port. Diesel cars, plug-in hybrids and electric cars are not supported.',
+    text: 'BYKI works with petrol, diesel and hybrid cars that support OBD2. Fully electric cars are not supported.', // the owner's compatibility file, 1 January 2027
     port: 'The port is under the dashboard on the driver’s side. BYKI OBD fits one way only and takes its power from the car.',
     portLink: 'How to find the OBD2 port',
     // The A4 picture (06 §3.3; generated/manifest.md §1, adapter-plugged-three-quarter). The alt text is 06 A4's.
@@ -136,7 +136,7 @@ export default {
     title: 'Questions before you buy',
     car: {
       q: 'Will BYKI work with my car?',
-      a: 'BYKI works with petrol cars that have an OBD2 port. Diesel cars, plug-in hybrids and electric cars are not supported, and we have not tested petrol hybrids yet.',
+      a: 'BYKI works with petrol, diesel and hybrid cars that support OBD2 and have the standard 16-pin port. On a hybrid, BYKI reads the engine, not the hybrid battery system. Fully electric cars are not supported.',
     },
     // [new] wording (ruling C37): both phones from the facts, then the Android requirement.
     phones: { q: 'Which phones can run the BYKI app?', a: 'The BYKI app works with {fact:app.platforms}. On Android, it needs {fact:app.android}.' },

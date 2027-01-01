@@ -21,7 +21,7 @@ const why = {
   pocket: 'Retired line (decision 8); it also contradicts "Does BYKI replace a mechanic? No."',
   origin: 'Not true: Trade Descriptions Act s.6(1) (06 C48, C49). Say "We sell the BYKI OBD adapter and make the BYKI app."',
   overclaim: 'Overclaim (kit p5, p20). Say "where your car saw a problem".',
-  allCars: 'False: diesel, EV and older protocols. Say "petrol cars with an OBD2 port".',
+  allCars: 'False: fully electric cars, motorcycles, lorries, buses and cars without OBD2 are not supported. Say "petrol, diesel and hybrid cars that support OBD2".',
   scope: 'BYKI reads the engine and emissions systems only.',
   health: 'The app has no health score (kit p25). Use the four system results.',
   scan: 'Buttons and body copy say "check"; "scan" lives only in the method line (03b §3.2).',

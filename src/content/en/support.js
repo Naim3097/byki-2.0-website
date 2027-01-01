@@ -56,7 +56,7 @@ export default {
       {
         id: 'works',
         q: 'Will BYKI work with my car?',
-        a: 'BYKI works with petrol cars that support OBD2. Diesel cars, plug-in hybrids and electric cars are not supported, and we have not tested other hybrids yet. You can check your car in three steps.',
+        a: 'BYKI works with petrol, diesel and hybrid cars that support OBD2. On a hybrid, BYKI reads the engine, not the hybrid battery system. Fully electric cars are not supported. You can check your car in three steps.',
         link: 'Check compatibility',
       },
       {
@@ -89,7 +89,7 @@ export default {
       {
         id: 'other-apps',
         q: 'Can I use BYKI OBD with other apps?',
-        a: 'BYKI OBD is {fact:adapter.commandSet}, so many OBD2 apps can connect to it. We only provide support for use with the BYKI app.', // [C5] hidden until adapter.commandSet is confirmed
+        a: 'BYKI OBD is {fact:adapter.commandSet}, so many OBD2 apps can connect to it. We only provide support for use with the BYKI app.', // adapter.commandSet: the owner's compatibility file, 1 January 2027
       },
       {
         id: 'car-warranty',

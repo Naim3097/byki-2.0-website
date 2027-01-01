@@ -183,7 +183,7 @@ export default {
     title: 'What BYKI reads',
     yesTitle: 'BYKI reads',
     yes: [
-      'The engine and emissions systems of petrol OBD2 cars', // the code types are a row of #specifications
+      'The engine and emissions systems of petrol, diesel and hybrid OBD2 cars', // the code types are a row of #specifications
     ],
     noTitle: 'BYKI does not read',
     no: [

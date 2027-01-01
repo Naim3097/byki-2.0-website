@@ -108,6 +108,9 @@
   /* ---------------------------------------------------------------- 3 to 8. The reference sections on paper */
   .p-compatibility .sec .grid { row-gap: var(--space-5); }
   .p-compatibility .sec__h { max-inline-size: 18ch; }
+  .p-compatibility .sec__step { color: var(--t2); }
+  .p-compatibility .makes { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); column-gap: var(--space-5); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+  .p-compatibility .makes__item { padding-block: var(--space-2); border-block-end: var(--hairline) solid var(--hair); }
 
   /* #port: the generated photo under the words, with its "Illustration" caption (ruling C22). */
   .p-compatibility .port-photo { margin-block-start: var(--space-6); }

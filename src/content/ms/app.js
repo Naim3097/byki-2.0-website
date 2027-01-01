@@ -153,7 +153,7 @@ export default {
     title: 'Apa yang BYKI baca', // [NR] R1+
     yesTitle: 'BYKI membaca',
     yes: [
-      'Sistem enjin dan emisi untuk kereta petrol OBD2', // [NR]
+      'Sistem enjin dan emisi untuk kereta OBD2 petrol, diesel dan hibrid', // [NR]
     ],
     noTitle: 'BYKI tidak membaca',
     no: [
